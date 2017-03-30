@@ -8,8 +8,7 @@ virtualenvwrapper : http://pypi.python.org/pypi/virtualenvwrapper
 
 이 글에서는 virtualenv를 보다 편리하게 사용할 수 있도록 해주는 도구의 집합인 virtualenvwrapper에 대해서 알아본다.
 
-
-Installation
+**Installation**
 
 pip는 easy_install의 대체품으로 virtualenv 및 virtualenvwrapper를 설치하기 위해서는 pip의 설치가 선행되어야한다. pip는 easy_install 보단 (외형적으로나마) 향상된 패키지 설치 및 관리를 가능하게 한다. pip는 다음의 경로를 통해 받아 설치할 수 있다. http://pypi.python.org/pypi/pip#downloads
 
