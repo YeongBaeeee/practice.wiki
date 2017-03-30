@@ -83,28 +83,39 @@ sudo pip install virtualenvwrapper # virtualenv 는 자동 설치
 가상 환경을 저장할 디렉토리를 생성하고, 환경변수에 등록
 mkdir ~/.python_virtual_envs
  
-# 아래 내용을 ~/.bashrc 에 마지막에 저장한다.
+아래 내용을 ~/.bashrc 에 마지막에 저장한다.
 export WORKON_HOME=~/.python_virtual_envs
 source /usr/local/bin/virtualenvwrapper.sh # 각종 PATH 등을 설정해줌.
+
 가상 환경 생성
+
 mkvirtualenv 가상환경이름 # 기본 생성
 mkvirtualenv --python=python2.6 가상환경이름 # 특정 파이썬 버전 지정해서 생성
-# 가상환경을 생성/확성화하면 $VIRTUAL_ENV 환경 변수에 디렉토리명이 들어간다.
+가상환경을 생성/확성화하면 $VIRTUAL_ENV 환경 변수에 디렉토리명이 들어간다.
+
 가상 환경에 패키지 설치
-# 이제부터 실행하는 python, pip등의 명령은 가상 환경에 속한 것들이다.
+
+이제부터 실행하는 python, pip등의 명령은 가상 환경에 속한 것들이다.
 pip install flask
+
 특정 가상환경 선택
 workon 가상환경이름 # <tab>키 누르면 자동 완성됨
+
 가상환경 종료
 deactivate
+
 가상환경 디렉토리로 이동
 cdvirtualenv
+
 현재 가상환경의 써드 파티 패키지 전체 삭제
 wipeenv
+
 가상환경 목록
 lsvirtualenv
+
 가상환경 삭제
 rmvirtualenv
+
 모든 가상환경에 대한 명령 실행
 # allvirtualenv command with arguments
 allvirtualenv pip install -U pip
