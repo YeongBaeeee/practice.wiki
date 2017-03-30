@@ -1,6 +1,7 @@
 # Django 가상환경설정
 
 virtualenv : http://pypi.python.org/pypi/virtualenv
+
 virtualenvwrapper : http://pypi.python.org/pypi/virtualenvwrapper
 
 개요 
@@ -11,14 +12,19 @@ virtualenvwrapper : http://pypi.python.org/pypi/virtualenvwrapper
 pip는 easy_install의 대체품으로 virtualenv 및 virtualenvwrapper를 설치하기 위해서는 pip의 설치가 선행되어야한다. pip는 easy_install 보단 (외형적으로나마) 향상된 패키지 설치 및 관리를 가능하게 한다. pip는 다음의 경로를 통해 받아 설치할 수 있다. http://pypi.python.org/pypi/pip#downloads
 
 pip를 설치한 후에는 아래의 명령어로 간단히 두 패키지를 설치할 수 있다. (virtualenv는 의존성 검사를 통해 자동으로 설치된다)
+
 $ sudo pip install virtualenvwrapper
+***
+
 
 **Configuration**
 
 virtualenvwrapper를 사용하기 위해서, 파이썬 가상 환경을 저장할 디렉터리를 지정해야 한다. 앞으로 생성할 가상 환경은 이 디렉터리의 하위 디렉터리로 생성된다.
+
 $ export WORKON_HOME=~/VirtualEnvs
 $ mkdir -p $WORKON_HOME
 $ source /usr/local/bin/virtualenvwrapper.sh
+
 사용하는 쉘 기동 스크립트에 WORKON_HOME이나 source 작업 등을 기업해, 다음 번 쉘 실행시에 편리하게 사용할 수 있도록 한다. 홈 디렉터리의 .profile 등에 위의 내용을 동일하게 기입한다.
 export WORKON_HOME=~/VirtualEnvs
 source /usr/local/bin/virtualenvwrapper.sh
