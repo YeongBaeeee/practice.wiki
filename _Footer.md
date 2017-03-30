@@ -28,6 +28,7 @@ $ mkdir -p $WORKON_HOME
 $ source /usr/local/bin/virtualenvwrapper.sh
 
 사용하는 쉘 기동 스크립트에 WORKON_HOME이나 source 작업 등을 기업해, 다음 번 쉘 실행시에 편리하게 사용할 수 있도록 한다. 홈 디렉터리의 .profile 등에 위의 내용을 동일하게 기입한다.
+
 export WORKON_HOME=~/VirtualEnvs
 source /usr/local/bin/virtualenvwrapper.sh
 
@@ -40,6 +41,7 @@ mkvirtualenv 명령어 뒤에 생성할 가상 환경의 이름을 입력한다.
 $ mkvirtualenv test
 
 위 명령을 입력하면, 아래와 같이 가상 환경을 구성하고, 가상 환경으로 진입하게 된다. ( 프롬프트 앞의 (test)로 확인 가능 )
+
 New python executable in test/bin/python
 Installing setuptools............done.
 Installing pip...............done.
