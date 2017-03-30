@@ -1,9 +1,9 @@
 # Django 가상환경설정
 
-아래 두 개의 도구를 통해 파이썬 개발 환경을 보다 편리하게 관리할 수 있게 되었다.
- 
 virtualenv : http://pypi.python.org/pypi/virtualenv
 virtualenvwrapper : http://pypi.python.org/pypi/virtualenvwrapper
+
+개요 
 파이썬은 프레임워크나 라이브러리들을 버전별 파이썬 디렉터리 이하의 site-packages 경로에 일괄적으로 관리하는 문제점이 있어, 의존성 많은 여러 프로젝트를 동시에 진행하다 보면 라이브러리/프레임워크 버전간 충돌에 따른 문제가 필연적으로 발생하는데, virtualenv를 통해 이런 문제를 해결할 수 있으며, 이것을 더욱 쉽게 사용하게 도와주는 툴킷이 virtualenvwrapper다.
 
 이 글에서는 virtualenv를 보다 편리하게 사용할 수 있도록 해주는 도구의 집합인 virtualenvwrapper에 대해서 알아본다.
@@ -15,7 +15,7 @@ pip는 easy_install의 대체품으로 virtualenv 및 virtualenvwrapper를 설�
 pip를 설치한 후에는 아래의 명령어로 간단히 두 패키지를 설치할 수 있다. (virtualenv는 의존성 검사를 통해 자동으로 설치된다)
 $ sudo pip install virtualenvwrapper
 
-Configuration
+**Configuration**
 
 virtualenvwrapper를 사용하기 위해서, 파이썬 가상 환경을 저장할 디렉터리를 지정해야 한다. 앞으로 생성할 가상 환경은 이 디렉터리의 하위 디렉터리로 생성된다.
 $ export WORKON_HOME=~/VirtualEnvs
@@ -54,7 +54,7 @@ Running virtualenv with interpreter /usr/bin/python2.6
 New python executable in test2/bin/python2.6
 Also creating executable in test2/bin/python
 명령어에 대한 더 많은 도움말은 http://www.doughellmann.com/docs/virtualenvwrapper/command_ref.html 를 참조한다.
-[출처] Python : virtualenv / virtualenvwrapper|작성자 아미
+
 * 출처 http://blog.naver.com/ez_/140138625021
 
 
