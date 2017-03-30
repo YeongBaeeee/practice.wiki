@@ -84,8 +84,9 @@ sudo pip install virtualenvwrapper # virtualenv 는 자동 설치
 mkdir ~/.python_virtual_envs
  
 아래 내용을 ~/.bashrc 에 마지막에 저장한다.
+
 export WORKON_HOME=~/.python_virtual_envs
-source /usr/local/bin/virtualenvwrapper.sh # 각종 PATH 등을 설정해줌.
+source /usr/local/bin/virtualenvwrapper.sh 각종 PATH 등을 설정해줌.
 
 가상 환경 생성
 
