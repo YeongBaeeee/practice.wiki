@@ -76,5 +76,5 @@ Also creating executable in test2/bin/python
 명령어에 대한 더 많은 도움말은 http://www.doughellmann.com/docs/virtualenvwrapper/command_ref.html 를 참조한다.
 
 * 출처 http://blog.naver.com/ez_/140138625021
-
+* 참고 http://kwonnam.pe.kr/wiki/python/virtualenv
 
