@@ -117,7 +117,7 @@ lsvirtualenv
 rmvirtualenv
 
 모든 가상환경에 대한 명령 실행
-# allvirtualenv command with arguments
+allvirtualenv command with arguments
 allvirtualenv pip install -U pip
 
 * 참고 http://kwonnam.pe.kr/wiki/python/virtualenv
