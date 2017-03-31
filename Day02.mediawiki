@@ -90,4 +90,17 @@ views.py
 
 views.py 수정하면됨
 
+정리 : 새로운 장고 앱을 생성시 할일
+
+앱 생성 : python manage.py startapp 앱이름
+프로젝트/settings.py의 INSTALLED_APPS에 앱등록
+앱이름/urls.py 파일 생성
+    from django.conf.urls import url
+    urlpatterns = []
+프로젝트/urls.py : 앱 URLConf 설정 include
+    from django.conf.urls import include, url
+    urlpatterns = [
+    # 생략
+    url(r'^앱이름/', include('앱이름.urls', namespace='앱이름')),
+    ]
 
