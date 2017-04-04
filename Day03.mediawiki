@@ -1,0 +1,8 @@
+URLConf에 매핑된 Callable Object 
+
+• 첫번째 인자로 HttpRequest 인스턴스를 받습니다.
+
+• 필히 HttpResponse 인스턴스를 리턴해야합니다.
+
+• 크게 Function Based View와 Class Based View로 구분
+
