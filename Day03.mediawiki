@@ -4,5 +4,35 @@ URLConf에 매핑된 Callable Object
 
 • 필히 HttpResponse 인스턴스를 리턴해야합니다.
 
-• 크게 Function Based View와 Class Based View로 구분
+• 크게 Function Based View와 Class Based View로 구분 FBV CBV
+
+
+from django.shortcuts import render 여기 함수를 쓰면 편리하고 좋다!! 
+
+왜 그런지에대해서는 말이 없음!
+
+html에서는 python에서 인자 접근이 조금 다름 {{ name }} 이렇게 접근해야함
+
+    def excel_download(request):
+        filepath = '/home/ubuntu/askdjango/gdplev.xls'
+        filename = os.path.basename(filepath)
+
+        with open(filepath, 'rb') as f:
+            response = HttpResponse(f, content_type='application/vnd.ms-excel') #기본은 text/html로 되어있음
+            response['Content-Disposition'] = 'attachment; filename="{}"'.format(filename) # 이게 있어야 첨부로써 다운이됨
+            return response
+
+여기에서 
+    filepath = '/home/ubuntu/askdjango/gdplev.xls' 
+고쳐보면
+    filepath = os.path.join(settings.BASE_DIR, 'gdplev.xls')
+이렇게 쓸 수 있음
+
+FBV 에서 httpresponse에 html, template, jsonresponse, file download을 넘기는 법을 배웠음 
+
+이젠 CBV
+
+FBV에 익숙해 짆 CBV를 해라
+
+
 
