@@ -1,0 +1,8 @@
+Model and Model Fields
+
+SQL (Structured Query Language)
+
+RDBMS 종류 : PostgreSQL, MySQL, MariaDB 등
+
+요즘 Nosql은 라이브러를 불러서는 사용가용
+django ORM 1
