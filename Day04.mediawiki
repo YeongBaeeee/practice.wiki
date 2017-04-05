@@ -1,8 +1,25 @@
 Model and Model Fields
-
+ㅇㄹㅇㄹ
 SQL (Structured Query Language)
 
 RDBMS 종류 : PostgreSQL, MySQL, MariaDB 등
 
 요즘 Nosql은 라이브러를 불러서는 사용가용
-django ORM 1
+django ORM 
+
+장고 프로젝트 생성시 createsuperuser를 생성해줘야하는데, 빠드렸을시
+
+models.py에 
+
+    author = models.ForeignKey('auth.User')
+
+구문을 추가하여 생성할 수 있음
+
+
+models.py를 수정 후 db를 migrate해줘야함.
+
+    python manage.py makemigrations blog
+    python manage.py migrate blog
+
+Migrations
+
