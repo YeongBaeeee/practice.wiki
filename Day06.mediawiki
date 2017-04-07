@@ -38,3 +38,19 @@ blog/admin.py
 *fieldsets : add/change 폼에 노출할 필드 목록 (fieldset)
 *formfield_overrides : 특정 Form Field 에 대한 속성 재정의
 *form : 디폴트로 모델 클래스에 대한 Form Class 지정
+
+===Tag Escape===
+
+Django 에서는 파이썬 코드/변수를 통해 보여지는 Html Tag 에 대해 Auto Escape 를 수행
+
+a/img/script 태그 등으로 인한 허용치않은 코드 실행 방지 ex) 악성 스크립트 실행, 댓글에 사용자가 html 링크 사용시 적용을 위해
+
+특징 문자열에 한해, 이를 해제하기 위해 autoescape off template tag를 적용하거나, 문자열에 format_html(), format_html_join() ,mark_safe() 적용
+EX)
+    def content_size(self, post):
+        return mark_safe('<strong>{}</strong>글자'.format(len(post.content)))
+
+Admin Actions 예제 연습하다가... 결국 
+    ValueError: invalid literal for int() with base 10: 'anonymous'
+에러 발생...  으아..
+처음부터 다시 해야 할듯...
