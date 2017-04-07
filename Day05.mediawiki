@@ -5,11 +5,8 @@
 해당 마이그레이션 파일을 DB에 반영하기  migrate 명령
 
     python manage.py makemigrations <app-name> # 마이그레이션 파일 생성
-
     python manage.py migrate <app-name> # 마이그레이션 적용
-
     python manage.py showmigrations <app-name> # 마이그레이션 적용 현황
-
     python manage.py sqlmigrate <app-name> <migration-name> # 지정 마이그레이션의 SQL 내역
 
 app 이름을 지정해주면 해당 app만 마이그레이션이 적용됨! 추천하는 방식
@@ -34,3 +31,63 @@ app 이름을 지정해주면 해당 app만 마이그레이션이 적용됨! 추
 모든 migrate 취소
 
     python manage.py migrate blog zero # blog앱의 모든 마이그레이션을 취소
+
+
+나는 프로젝트 생성시에 createsuperuser 생성을 안하고 나중에 해서 그런지  models.ForeignKey 추가시 에러발생
+    author = models.ForeignKey('auth.User')
+    ValueError: invalid literal for int() with base 10: 'anonymous'
+
+author 추가시 빈칸을 어떻게 할꺼냐는 질문에 'anonymous'를 입력했더니 이런 에러 발생
+
+    author = models.ForeignKey(max_length=20)
+
+이렇게 바꾸면
+    TypeError: __init__() missing 1 required positional argument: 'to'
+
+이런 에러가 남 해결 하지 않고 그냥 넘어갔음...
+
+=Django shell=
+
+일반 파이썬 쉘을 통해서는, 그냥은 장고 환경에 접근 불가 <프로젝트 설정> 이 로딩되지 않았기 때문..
+
+ipython이 설치되어있다면, ipython으로 쉘이 구동되고 없으면 그냥 python으로 구동됨
+
+ipython설치 법은
+
+    pip3 install ipython
+
+아니면 jupyter notebook 설치할때 같이 설치되므로 
+
+    pip3 install "ipython[notebook]"
+
+이렇게 설치해도 됨
+
+===Jupyter Notebook 으로 장고쉘 띄우기===
+
+django-extensions 설치
+
+    pip3 install django-extensions
+
+settings.py 내 INSTALLED_APPS에 "django_extensions" 추가
+
+실행하기
+
+    python manage.py shell_plus
+
+shell_plus을 실행하면 프로젝트 환경을 자동으로 import가 되어있음
+
+    python manage.py shell_plus --notebook
+
+jupyter netebook은 실행이 안됨 aws에서 8888포트를 열어주었는데도 사이트에서 연결 못 함. 거부했다고 나옴
+
+일반 shell에서 환경 불러올때
+
+    import os
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'myproj.settings') # FIXME: 경로 확인
+    import django
+    django.setup()
+    # 지금부터 모든 장고환경에 접근 가능
+    from blog.models import Post
+    print(Post.objects.all())
+
+나는 결국 jupyter 실행 못 함... 
