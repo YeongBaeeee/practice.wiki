@@ -1,0 +1,36 @@
+=Migrations=
+
+마이그레이션 파일 (초안) 생성하기  makemigrations 명령
+
+해당 마이그레이션 파일을 DB에 반영하기  migrate 명령
+
+    python manage.py makemigrations <app-name> # 마이그레이션 파일 생성
+
+    python manage.py migrate <app-name> # 마이그레이션 적용
+
+    python manage.py showmigrations <app-name> # 마이그레이션 적용 현황
+
+    python manage.py sqlmigrate <app-name> <migration-name> # 지정 마이그레이션의 SQL 내역
+
+app 이름을 지정해주면 해당 app만 마이그레이션이 적용됨! 추천하는 방식
+
+'''이미 적용한 migrations 파일은 지우지 말것!! 헬게이트 열림!!'''
+
+
+===Migrations FW/BW===
+
+0001~ 0007까지 있는 상황에서 
+
+    python manage.py migrate blog 0005
+
+명령을 실행하면 0005까지만 적용됨
+
+<지정된 마이그레이션 파일> 이 <현재 적용된 마이그레이션> 보다 
+
+이후라면, "Fackward 마이그레이션" 이 순차적으로 수행
+
+이전라면, "Backward 마이그레이션" 이 순차적으로 수행 (롤백)
+
+모든 migrate 취소
+
+    python manage.py migrate blog zero # blog앱의 모든 마이그레이션을 취소
