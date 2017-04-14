@@ -61,6 +61,3 @@ class PostAdmin(admin.ModelAdmin):
         self.message_user(request, '{} sucessfully marked as published'.format(updated_count)) # django의 message framework을 사용
         make_published.short_description = 'Mark selected stories as published'
 ```
-
-CRUD
-====
