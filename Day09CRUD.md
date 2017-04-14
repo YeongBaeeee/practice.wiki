@@ -100,7 +100,7 @@ QuerySet을 통해서 database로부터 가저오게되는데 언제 가져오�
 
 | & 기타언어에서 비트연산자 || && 논리연산자
 
-###blog.views.post_list 뷰에서 간단 검색 구현
+### blog.views.post_list 뷰에서 간단 검색 구현  
 blog/views.py
 ```
 from .models import Post
@@ -150,5 +150,30 @@ blog/views.py
                           'q' : q,
                    })
 ```
+### 데이터베이스에 특정 필드로 정렬 조건 추가
+지정 조건으로 DB로부터 데이터를 Fetch  
+```
+# 지정 조건의 데이터 Row를 순회
+for model_instance in queryset:
+ print(model_instance)
+# 지정 조건 내에서 특정 인덱스 데이터 Row를 Fetch
+model_instance = queryset[0] # 갯수 밖의 인덱스를 요청할 경우 IndexError 예외 발생
+model_instance = queryset[1]
+# 특정 조건의 데이터 Row 1개 Fetch (1개!! 2개이상말고 1개!! 0개말고 1개!!)
+model_instance = queryset.get(id=1)
+model_instance = queryset.get(title='my title')
+```
+queryset.get  
+* 해당 조건에 해당되는 데이터가 1개임을 기대
+* 0개 매칭 : ModelCls.DoesNotExist 예외 발생
+* 1개 매칭 : 정상적으로 처리
+* 2개이상 매칭 : ModelCls.MultipleObjectsReturned 예외 발생
 
+qureyset.first() 혹은 queryset.last()  
+* 지정 조건 내에서 첫번째/마지막 데이터 Row를 Fetch
+* 지정 조건에 맞는 데이터 Row가 없더라도, DoesNotExist 예외가 발생하지 않고, None을 반환  
+```
+model_instance = queryset.first() # model instance 또는 None
+model_instance = queryset.last() # model instance 또는 None
+```
 
