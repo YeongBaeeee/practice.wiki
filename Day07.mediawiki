@@ -1,0 +1,35 @@
+어제 그동안 예제 했던거 다시 복습...
+
+==패키지 관리자 pip==
+
+pypi(Python Package Index) 파이썬 라이브러리!
+
+    # 팩키지 설치
+    pip install 팩키지명1 [팩키지명2] [팩키지명3]
+    # 팩키지 삭제
+    pip uninstall 팩키지명1 [팩키지명2] [팩키지명3]
+    # 팩키지 검색
+    pip search 검색할팩키지명
+    # 설치된 팩키지 목록을 표준 출력
+    pip freeze
+    # 설치된 팩키지 목록을 현재 경로의 requirements.txt 파일에 새롭게 저장
+    pip freeze > requirements.txt
+
+매번 프로젝트 세팅할 때마다 직접 pip install 명령에 팩키지를 일일이 나열하는 것이 너무 번거로움
+
+그래서, 팩키지명을 한 파일에 나열해두고 명령 한 번으로 설치 파일명은 대개 requirements.txt를 많이 . 거의 룰
+    pip install -r requirements.txt
+
+설치시 항상 최신버전으로 설치되므로 == 로 버전을 지정할 수 있음
+
+각 구동환경 별로 별도의 requirements.txt 파일을 둡니다.
+
+예시
+
+ ./reqs/common.txt : 공통파일
+ ./reqs/dev.txt : 로컬 개발용
+ ./reqs/dev_v2.0.txt : 로컬 v2.0 개발용
+ ./reqs/prod_aws.txt : AWS EC2 배포용
+ ./reqs/prod_aws_lambda.txt : AWS Lambda 배포용
+
+== 가상환경 만들기 - venv, virtualenv == 
