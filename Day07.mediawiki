@@ -1,6 +1,6 @@
 어제 그동안 예제 했던거 다시 복습...
 
-==패키지 관리자 pip==
++ 패키지 관리자 pip
 
 pypi(Python Package Index) 파이썬 라이브러리!
 
@@ -60,3 +60,98 @@ PUSH/PULL을 묶어서, Github Desktop 앱에서는 Sync라는 명령어가 있�
 *PUSH: 원격지 저장소에 반영되지 않은 로컬 저장소 내역을 PUSH
 *PULL : 로컬 저장소에 반영되지 않은 원격지 저장소 내역을 PULL
 *Branch : 저장소 내에서 독립된 커밋 공간. 기본 브랜치는 master
+
+git setting
+    git config --global user.name YoungBaeeee
+    git config --global user.email jjolba@naver.com
+
+CLI에서는 ssh인증이 필요함
+
+ssh-keygen 으로 생성!! 그러면 
+
+    (myvenv) ubuntu@ip-172-31-17-74:~/ssh$ ssh-keygen
+    Generating public/private rsa key pair.
+    Enter file in which to save the key (/home/ubuntu/.ssh/id_rsa):  # 경로설정
+    Enter passphrase (empty for no passphrase):                      # 비밀번호
+    Enter same passphrase again:                                     # 비번다시
+    Your identification has been saved in /home/ubuntu/.ssh/id_rsa.
+    Your public key has been saved in /home/ubuntu/.ssh/id_rsa.pub.
+    The key fingerprint is:
+    SHA256:x8Y/FzJ5qaOqh1yCrLLWJPudkIMld1re4nivlbhBmc0 ubuntu@ip-172-31-17-74
+    The key's randomart image is:
+    +---[RSA 2048]----+
+    |                 |
+    |                 |
+    |                 |
+    |      =  o   . . |
+    | . + B ES = + +  |
+    | .=.X + oo . = . |
+    | .=* * B    = .  |
+    |.o..*.O .  . +   |
+    |oo.o.*++...      |
+    +----[SHA256]-----+
+
+생성완료!!
+
+    (myvenv) ubuntu@ip-172-31-17-74:~/.ssh$ ls
+    authorized_keys  id_rsa  id_rsa.pub
+
+id_rsa는 비밀키 외부공개 절대 안됨 id_rsa.pub 공개키
+
+cat으로 파일을 읽어서 git웹의 setting에 새로운 ssh 생성
+
+웹에서 새로운 Repository 생성 ssh주소획득
+
+연결
+    git clone git@github.com:YeongBaeeee/hello_django.git
+
+파일생성 확인
+    (myvenv) ubuntu@ip-172-31-17-74:~/hello-django/hello_django$ git status
+    On branch master
+    Initial commit
+    Untracked files:
+      (use "git add <file>..." to include in what will be committed)
+            README.md
+    nothing added to commit but untracked files present (use "git add" to track)
+
+윈도에서는 add와 commit을 같이 해줌 로컬에 커밋하는것임!!
+
+새로운 소스파일을 생성, 혹은 기존 소스파일을 수정하여 변경내역 생성
+    git status
+
+    # 새롭게 생성된 파일이나 수정된 파일을 index에 올리기
+    git add 파일경로1 파일경로2
+    # 파일을 삭제하며, index에 올리기
+    git rm 파일경로1 파일경로2
+    # 디렉토리를 통채로 삭제하며, index에 올리기
+    git rm -r 파일경로1 파일경로2
+
+index에 올린 파일을 커밋하기
+    git commit -m "커밋 메세지"
+-a 옵션 : 기존 커밋된 파일들 중에 수정/삭제된 파일을 자동 index에 추가
+    git commit -a -m "커밋 메세지"
+
+log 살펴보기
+    git log
+
+Github 원격 저장소에 변경내역 올리기 Github 원격 저장소에 쌓인 커밋내역 반영을 위해 PUSH
+
+   git push origin master
+
+*origin : 반영시킬 원격 저장소의 별칭. Github 저장소 Clone시에 자동 지정
+*master : 브랜치 지정
+
+    git remote -v
+    origin git@github.com:askdjango/vod-django.git (fetch)
+    origin git@github.com:askdjango/vod-django.git (push)
+
+*다른 원격 저장소를 추가할려면, git remote add 명령
+
+Tip: upstream 저장소/브랜치를 지정하면
+    git push -u origin master
+그 이후에는 저장소/브랜치 생략 가능
+쉘> git push
+
+다른 개발자/머신에서 PUSH된 내역을 받아올 때
+    git pull # upstream이 지정되어있을 경우
+    git pull origin master
