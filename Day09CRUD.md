@@ -173,7 +173,72 @@ qureyset.first() 혹은 queryset.last()
 * 지정 조건 내에서 첫번째/마지막 데이터 Row를 Fetch
 * 지정 조건에 맞는 데이터 Row가 없더라도, DoesNotExist 예외가 발생하지 않고, None을 반환  
 ```
-model_instance = queryset.first() # model instance 또는 None
-model_instance = queryset.last() # model instance 또는 None
+    model_instance = queryset.first() # model instance 또는 None
+    model_instance = queryset.last() # model instance 또는 None
 ```
+### create  
+```
+    인스턴스 = ModelCls.objects.create(필드명1=값1, 필드명2=값2)
+```
+### update  
+```
+    queryset = Post.objects.all()
+    queryset.update(tags="Python, Django") # 일괄 update 요청
+```
+### delete
+```
+    queryset = Post.objects.all()
+    queryset.delete()
+```
+
+### django-debug-toolbar
+
+현재 request/response 에 대한 다양한 디버깅 정보를 보여줍니다.  
+SQLPanel을 통해 각 요청 처리 시에 발생한 SQL 내역 확인 가능  
+웹서비스 성능과 직결 = 응답속도  
+```
+    pip install django-debug-toolbar
+```
+ 프로젝트/settings.py
+```
+    INSTALLED_APPS = [..., "debug_toolbar"]
+    MIDDLEWARE = ["debug_toolbar.middleware.DebugToolbarMiddleware", ...]
+    #INTERNAL_IPS = ["127.0.0.1"] 기본설정?
+    INTERNAL_IPS=['13.124.86.222']
+    #아래 코드까지 추가 해줘야 툴바가 보임!!!
+    def show_toolbar(request):
+        return True
+    DEBUG_TOOLBAR_CONFIG = {
+        "SHOW_TOOLBAR_CALLBACK" : show_toolbar,
+}
+```
+프로젝트/urls.py
+```
+    from django.conf import settings
+    from django.conf.urls import include, url
+    # 중략
+    if settings.DEBUG:
+    import debug_toolbar
+    urlpatterns += [
+    url(r'^__debug__/', include(debug_toolbar.urls)),
+    ]
+```
+해당 페이지의 템플릿에 "<body>" 태그가 있어야만, djangodebug-toolbar html/script 가 주입됨  
+
+requirements 문서를 만들어놓으면 좋음!!
+requirements.txt
+```
+django==1.11.0
+django-debug-toolbar
+django-extenstions
+ipython
+
+```
+아래 명령어를 통하여 편리하게 설치
+```
+    pip install -r requirements.txt 
+```
+
+git commit 파일명 -m "coment"
+
 
