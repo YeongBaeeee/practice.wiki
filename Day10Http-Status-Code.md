@@ -18,7 +18,7 @@ HTTP Status Code
     * 3단계
   * 2단계
 
-###### status 200 으로 응답하기  
+##### status 200 으로 응답하기  
 ```
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render
@@ -33,7 +33,7 @@ def view3(request):
  return JsonResponse({'hello': 'world'})
 ```
 
-###### status code 302 로 응답하기
+##### status code 302 로 응답하기
 ```
 from django.http import HttpResponseRedirect
 from django.shortcuts import redirect, resolve_url
@@ -48,7 +48,7 @@ def view2(request):
 def view3(request):  # view2를줄여서 숏컷형태로 나타낸것임
  return redirect('blog:post_list')
 ```
-###### status code 404 로 응답하기
+##### status code 404 로 응답하기
 ```
 from django.http import Http404, HttpResponseNotFound
 from django.shortcuts import get_object_or_404
@@ -63,7 +63,7 @@ def view2(request):
 def view3(request):
  return HttpResponseNotFound() # 잘 쓰지 않는 방법
 ```
-###### status code 500 으로 응답하기
+##### status code 500 으로 응답하기
 * 이는 서버에서 요청 처리 중에 예기치못한 오류 (코드오류, 설정오류) 가 발생할 경우
 ```
 IndexError, KeyError, django.db.models.ObjectDoesNotExist, ... 등
