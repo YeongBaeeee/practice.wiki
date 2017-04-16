@@ -17,6 +17,25 @@ Model Relationship Fields
 ### 1:N - 포스팅과 댓글
 ```
 class Comment(models.Model):
- post = models.ForeignKey(Post) # !!! POINT
- message = models.TextField()  
+    post = models.ForeignKey(Post) # Point!!
+    author = models.CharField(max_length=50)
+    massage = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+```
+blog/..../post_detail.html
+```
+<body>
+...<생략>
+<hr/>
+<h3>Comment</h3>
+<ul>
+    <li>
+    {% for comment in post.comment_set.all %}
+        {{ comment.message }}
+        <small>by {{ comment.author }}</small>
+        <small>at {{ comment.updated_at }}</small>
+    </li>
+    {% endfor %}
+</ul>
 ```
