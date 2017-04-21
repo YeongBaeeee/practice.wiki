@@ -237,4 +237,132 @@ Model  View   Control
      {{ total }} employee{{ total|pluralize }}
     {% endwith %}
 ```
-이외에도 수많은 빌트인 Template Tag(https://docs.djangoproject.com/en/1.10/ref/templates/builtins/#built-in-tag-reference)가 있으니, 꼭 공식문서를 참고하세요.  
+이외에도 수많은 빌트인 Template Tag(https://docs.djangoproject.com/en/1.10/ref/templates/builtins/#built-in-tag-reference)  
+Template Engines (Template Filter)
+==================================
+템플릿 변수값 변환을 위한 함수이며, 다수 필터 함수를 연결 가능
+* {{ var|filter1 }}, {{ var|filter2:인자 }}, {{ var|filter3:인자|filter4 }}
+   첫번째인자->           1-->     <--2           1-->     <--2
+                                               filter3의 결과값 -->           
+* 빌트인 Filter가 지원되며, 장고앱 별로 커스텀 Filter 추가 가능
+* date, time, timesince, timeuntil, default, default_if_none, join, length, linebreaks, linebreaksbr, pprint, random, safe, slice, striptags, truncatechars, truncatechars_html,truncatewords, truncatewords_html, urlencode, urlize 등  
+### 날짜/시각 출력형식 지정 date filter / time filter  
+* 지정포맷으로 출력
+* PHP의 date() 포맷 과 유사
+```
+    {{ datetime_obj|date:"D d M Y" }} => 'Wed 09 Jan 2008'
+    {{ datetime_obj|date:"DATE_FORMAT" }} => 디폴트 'N j, Y' (e.g. Feb. 4, 2003)
+    {{ datetime_obj|date:"DATETIME_FORMAT" }} => 디폴트 'N j, Y, P' (e.g. Feb. 4, 2003, 4 p.m.)
+    {{ datetime_obj|date:"SHORT_DATE_FORMAT" }} => 디폴트 'm/d/Y' (e.g. 12/31/2003)
+    {{ datetime_obj|date:"SHORT_DATETIME_FORMAT" }} => 디폴트 'm/d/Y P' (e.g. 12/31/2003 4 p.m.)
+    {{ datetime_obj|time:"TIME_FORMAT" }} => 디폴트 'P' (e.g. 4 p.m.)
+```
+* DATE_FORMST, DATETIME_FORMAT,
+SHORT_DATE_FORMAT, SHORT_DATETIME_FORMAT은 프로젝트 settings 내에서 재정의
+* {{ datetime_obj|date }} 와 같이 인자가 지정되지 않을 경우, DATE_FORMAT 설정이 사용됨.
+
+### timesince filter / timeuntil filter
+``
+    {{ past_dt|timesince }} => 현재시각 기준 (now - past_dt)
+    {{ past_dt|timesince:criteria_dt }} => 기준시각 기준 (criteria_dt - past_dt)
+    {{ future_dt|timeuntil }} => 현재시각 기준 (future_dt - now)
+    {{ future_dt|timeuntil:past_dt}} => 기준시각 기준 (future_dt - past_dt)
+```
+* timesince : 과거시각 (past_dt) (1 June 2006), 기준시각 (08:00on 1 June 2006) 일 경우 : "8 hours" 출력 페북처럼...
+* timezone 정보가 없는 (offset-naive) datetime object와 timezone 정보가 있는 (offset-aware) datetime object를 서로 비교할 경우, 빈 문자열을 출력  
+### default filter / default_if_none filter  
+* default : 값이 False일 경우, 지정 디폴트값으로 출력
+* 값이 None이거나 빈 문자열/리스트/튜플 등
+* default_if_none : 값이 None일 경우, 지정 디폴트값으로 출력
+```
+    {{ value|default:"nothing" }}
+    {{ value|default_if_none:"nothing" }}
+```
+### join filter  
+* 순회가능한 객체를 지정 문자열로 연결
+* 파이썬의 str.join(list)과 동일
+> {{ value|join:" // " }} => ['a', 'b', 'c'] 일 경우, "a // b // c"를 출력
+
+### length filter  
+* value의 길이를 출력
+* 파이썬의 len(value)과 동일
+* Undefined 변수일 경우 0을 출력
+> {{ value|length }} => ['a', 'b', 'c', 'd'] 일 경우 4 를 출력
+
+### linebreaks filter
+* 빈 줄은 단위로 <p>태그로 감싸고, 개행1개는 <br>태그로 출력
+```
+    value = "Joel\nis a slug"
+    {{ vaule|linebreaks }}
+    <p>Joel<br/>is a slug</p>
+``
+### linebreaksbr filter
+* 모든 개행을 <br>태그로 출력
+```
+    value = "Joel\nis a slug"
+    {{ vaule|linebreaks }}
+    Joel<br/>is a slug
+```
+### pprint filter  
+* pprint.pprint() 래핑
+* 디버깅 목적
+### random filter 
+* 지정 리스트에서 랜덤 아이템을 출력
+> {{ value|random }} => ['a', 'b', 'c', 'd'] 일 경우 'b' 출력 가능
+
+### safe filter 
+* HTML Escaping이 수행되지 않도록, 문자열을 SafeString으로 변환
+* autoescaping이 off로 지정될 경우, 이 필터는 작동하지 않음.
+### slice filter 
+* 슬라이싱된 리스트를 출력
+* 파이썬의 리스트 슬라이싱 문법과 동일
+> {{ some_list|slice:":2" }} => ['a', 'b', 'c']일 경우 ['a', 'b']
+
+### striptags filter 
+* [X]HTML 태그를 모두 제거하지만, non valid HTML 일 경우 제거가되지 않을 수 있음.
+* 좀 더 견고한 제거가 필요하다면, bleach 파이썬 라이브러리 (clean메소드) 출력
+```
+    value = "<b>Joel</b> <button>is</button> a <span>slug</span>"
+    {{ value|striptags }} => "Joel is a slug".
+```
+### truncatechars filter / truncatechars_html filter  
+* truncatechars : 문자열을 지정 글자갯수까지 줄이며, 줄여질 경우 끝에 "..."를 추가  
+* truncatechars_html : html태그를 보호하면서, 문자열을 지정 글자갯수까지 줄이며, 줄여질 경우 끝에 "..."를 추가  
+```
+    value1 = "Joel is a slug"
+    value2 = "<p>Joel is a slug</p>"
+    {{ value1|truncatechars:9 }} => "Joel i..."
+    {{ value2|truncatechars_html:9 }} => "<p>Joel i...</p>"
+```
+### truncatewords filter / truncatewords_html filter
+* truncatewords : 문자열을 지정 단어갯수까지 줄이며, 줄여질 경우 끝에 "..."를 추가  
+* truncatewords_html : html태그를 보호하면서, 문자열을 지정 단어 갯수까지 줄이며, 줄여질 경우 끝에 "..."를 추가  
+```
+    value1 = "Joel is a slug"
+    value2 = "<p>Joel is a slug</p>"
+    {{ value1|truncatewords:2 }} => "Joel is ..."
+    {{ value2|truncatewords_html:2 }} => "<p>Joel is ...</p>"
+```
+### urlencode filter 
+* 지정값을 urlencode 처리
+```
+    value = "https://www.example.org/foo?a=b&c=d"
+    {{ value|urlencode }} => "https%3A//www.example.org/foo%3Fa%3Db%26c%3Dd"
+```
+### urlize filter 
+* URL 문자열과 이메일주소 문자열을 클릭가능한 링크로 변환/출력  
+* URL일 경우  
+* 문자열이 http://, https://, www. 로 시작할 경우 변환  
+* 문자열이 도메인만 지정되었을 경우, 최상위 도메인이 .com, .edu, .gov, .int, .mil, .net, .org 일 경우 변환  
+* 생성된 URL에는 rel="nofollow" 속성이 추가
+* https://goo.gl/aia1t 는 변환되나, goo.gl/aia1t 는 변환 불가
+```
+    value1 = "Check out www.djangoproject.com"
+    value2 = "Send questions to foo@example.com"
+    {{ value1|urlize }}
+     => "Check out <a href="http://www.djangoproject.com" rel="nofollow">
+     www.djangoproject.com
+     </a>"
+    {{ value2|urlize }}
+     => "Send questions to <a href="mailto:foo@example.com">foo@example.com</a>"
+```
