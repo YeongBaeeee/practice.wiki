@@ -38,6 +38,7 @@ csrf_token != 유저인증 Token
      return HttpResponse('Hello world')
 ```
 jquery에서 post요청 보낼때 jquery django csrf 구글신에게 물어보기 그럼 장고 도큐먼트가 나옴.  
+
 HttpRequest and HttpResponse
 ============================
 ### HttpRequest 
