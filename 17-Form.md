@@ -117,5 +117,5 @@ return render(request, 'myapp/form.html', {'form': form})
 * Model Fields 와 유사
 * Model Fields : Database Field 들을 파이썬 클래스화
 * Form Fields : HTML Form Field 들을 파이썬 클래스화
-* BooleanField, CharField, ChoiceField, DateField,DateTimeField, EmailField, FileField, ImageField, FloatField,  
+* BooleanField, CharField, ChoiceField, DateField,DateTimeField, EmailField, FileField, ImageField, FloatField, 
 IntegerField, RegexField 등
