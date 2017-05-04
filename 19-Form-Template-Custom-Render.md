@@ -170,4 +170,71 @@ $(function() {
 
 >pip3 install django-bootstrap3
 >settings.INSTALLED_APPS 에 "bootstrap3" 추가
+```
+{% load bootstrap3 %}
 
+{% bootstrap_css %}
+{% bootstrap_javascript %}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 col-md-offset-3">
+            <h1>Post Form</h1>
+            <form action="" method="post">
+                {% csrf_token %}
+                {% bootstrap_form form %}
+                <input type="submit" class="btn btn-primary" />
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    var dom = document.getElementById('{{ form.user_agent.id_for_label }}');
+    dom.value = navigator.userAgent;
+
+</script>
+```
+#### django-bootstrap3(pagination)
+dojo/views.py
+```
+from django.views.generic import ListView
+from .models import Post
+post_list = ListView.as_view(model=Post, paginate_by=10)
+```
+dojo/post_form.html
+```
+{% load bootstrap3 staticfiles %}
+{% bootstrap_css %}
+{% bootstrap_javascript %}
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 col-md-offset-3">
+            <table class="table table-bordered table-hover">
+            <caption>Post List</caption>
+            <thead>
+                <tr>
+                 <th>title</th>
+                    <th>created at</th>
+                 </tr>
+             </thead>
+            <tbody>
+            {% for post in post_list %}
+                <tr>
+                    <td>{{ post.title }}</td>
+                    <td>{{ post.updated_at }}</td>
+                 </tr>
+             {% endfor %}
+     </tbody>
+</table>
+
+        </div>
+    </div>
+</div>
+
+<div class="text-center">
+    {% bootstrap_pagination page_obj %}
+```
