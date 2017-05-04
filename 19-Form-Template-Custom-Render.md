@@ -112,37 +112,62 @@ Form Template Custom Render
 ```
 ## 템플릿 Level 3 - visible/hidden 필드를구분하여 렌더링 (추천)
 ```
-    <form action="" method="post">
-    <legend>Post Form</legend>
-     {% csrf_token %}
-     {% for error in form.non_field_errors %}
-     {{ error }}
-     {% endfor %}
-     <!-- hidden fields는 위젯만 렌더링 -->
-     {% for field in form.hidden_fields %}
-     {{ field }}
-     {% endfor %}
-     <!-- visible fields는 모든 요소 렌더링 -->
-    <table>
-     {% for field in form.visible_fields %}
-    <tr>
-    
-    <td
-    >{{ field.label_tag }}</td>
-    <td>
-     {{ field }}
-     {{ field.help_text }}
-     {% for error in field.errors %}
-     {{ error }}
-     {% endfor %}
-     </td>
-     </tr>
-     {% endfor %}
-     </table>
-    <input type="submit" />
-    </form>
-    <script>
+<link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootswatch/3.3.7/lumen/bootstrap.min.css" />
+<script src="http://code.jquery.com/jquery-2.2.4.min.js"></script>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h1>Post Form</h1>
+
+
+<form action="" method="post" class="form-horizontal">
+    {%  csrf_token %}
+
+    {% for error in form.non_field_errors %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+    {% endfor %}
+
+    {% for field in form.hidden_fields %}
+        {{ field }}
+    {% endfor %}
+
+    {% for field in form.visible_fields %}
+        <div class="form-group">
+            {{ field.label_tag }}
+            <div class="col-sm-10">
+                {{ field }}
+                {% if field.help_text %}
+                    <p class="help-block">{{ field.help_text }}</p>
+                {% endif %}
+                {% for error in field.errors %}
+                    <div class="alert alert-danger">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endfor %}
+    <input type="submit" class="btn btn-primary btn-lg"/>
+</form>
+        </div>
+    </div>
+</div>
+
+
+<script>
+$(function() {
+    $('.form-group label').addClass('col-sm-2');
+    $('.form-group input, .form-group textarea').addClass('form-control'); });
     var dom = document.getElementById('{{ form.user_agent.id_for_label }}');
     dom.value = navigator.userAgent;
-    </script>
+</script>
 ```
+스펠링 조심하자.. 이걸로 한나절 날렸음.아 눈물난다.  
+### django-bootstrap3 팩키지
+
+>pip3 install django-bootstrap3
+>settings.INSTALLED_APPS 에 "bootstrap3" 추가
+
