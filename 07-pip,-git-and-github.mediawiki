@@ -157,4 +157,51 @@ Tip: upstream 저장소/브랜치를 지정하면
     git pull origin master
 tracked된 파일 untrack 하기
     git rm --cached REAME
+
+Sphinx로 홈페이지 만들기: 기본형태
+Sphinx는 파이썬을 기반으로한 문서제작도구이다.
+
+이를 이용해서 다양한 형태의 문서를 만들 수 있는데 그 중 하나로서 이 포스트에서는 가장 기본적인 형태인 default 상태의 홈페이지를 만드는 과정을 정리해본다.
+
+Python (ver 2.7.8) 및 Sphinx가 설치되어있다고 가정한다.
+각각의 OS에 따른 Sphinx의 설치는 이 링크를 참조.
+간단한 터미널 사용법(폴더 이동, 폴더 만들기 등)을 알고 있다고 가정한다.
+Sphinx를 설치한 후, 다음의 단계를 따라서 가장 단순한 홈페이지를 만든다.
+
+웹문서가 저장될 폴더를 만든다.
+터미널을 시작해서 해당 폴더로 이동한다.
+터미널에서 sphinx-quickstart(엔터)
+터미널 상에서 나타나는 질문들에 대해 순서대로 대답한다.
+Root path for the documentation [.]:
+엔터를 치면 default로 현재의 폴더가 루트 폴더가 된다.
+
+Separate source and build directories (y/n) [n]:
+디폴트는 n인데 y를 선택하면 소스 폴더가 따로 생성된다. 파일관리를 편하게 하기 위해서 별도로 소스 폴더를 유지하는 것이 낫다.
+
+Name prefix for templates and static dir [_]:
+모든 과정 후에 templates와 static이라는 폴더(디렉토리)가 생기는데 그 prefix를 언더바(디폴트)로 할 것인가의 질문.
+
+Project name:
+Author name(s):
+Project version:
+Project release [0.0.1]:
+Source file suffix [.rst]:
+default는 소스 파일의 확장자가 .rst가 된다. 이 경우 소스파일은 reStructuredText라는 형식을 사용하게 되는데 이에 대해서는 후에 따로 설명하도록한다.
+.
+.
+.
+Name of your master document (without suffix) [index]:
+Create Makefile? (y/n) [y]:
+Create Windows command file? (y/n) [y]:
+이 마지막 두 질문에 대해서는 반드시 y를 선택하도록 한다.
+
+이상의 과정이 완료되면, 첫 단계에서 만든 루트 폴더 밑에 다음과 같은 폴더 및 파일들이 생성된다. source 폴더 밑의 conf.py 파일은 설정 파일이고, index.rst 파일은 홈페이지의 index.html에 대응되는 파일이 된다. 이 두 파일(및 이후 추가될 .rst 파일들)이 홈페이지의 소스가 된다.
+
+이제 최종적으로 홈페이지를 만드는(build) 단계.
+
+루트 폴더에서 터미널로 make html을 하면  build 폴더 내에 index.html을 포함하는 html 폴더가 생성된다.
+
+이 웹페이지를 발행하고자한다면 이 html폴더를 서버로 보내면 된다.
+
+위 단계에서 언급한 conf.py와 index.rst 파일을 수정하는 것, 다른 rst 파일을 source 폴더에 추가하는 것으로 이 default 상태의 홈페이지를 수정하게 된다.
     
