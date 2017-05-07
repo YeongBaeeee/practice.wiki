@@ -30,7 +30,7 @@ blog/views.py
 템플릿 최상위 상단에 넣어 상속후 활용
 messages context_processors #src 를 통해 message list에 접근  
   * message.tags속성을 통해 레벨을 제공
-  * message.message속성을 통해 내용을 제공 (= str(message))
+  * message.message속성을 통해 내용을 제공 (= str(message) 구현되어있어서 message만 써도 된다)
 ```
     <!-- askdjango/templates/layout.html -->
     {% if messages %}
@@ -43,3 +43,46 @@ messages context_processors #src 를 통해 message list에 접근
      </ul>
     {% endif %}
 ```
+#### Django Context Processors
+템플릿에서 쓸 변수목록을 템플릿 렌더링 요청 시에 넘기지 않아도, 독립적으로 Context Processors 함수가 호출되어, 그 리턴값 (사전타입) 을 모아서 템플릿에서 참조  
+ * 디폴트 context_processors : debug, request, auth, messages
+### Bootstrap Alert 스타일로 메세지 노출하기
+* bootstrap alert class-name #ref : alert-info, alert-success, alertwarning, alert-danger
+* message tags : debug, info, success, warning, error
+```
+    <!-- askdjango/templates/layout.html -->
+    {% if messages %}
+     <div class="messages">
+     {% for message in messages %}
+     <div {% if message.tags %} class="alert alert-{{ message.tags }}"{% endif %}>
+     {{ message.message }}
+     </div>
+     {% endfor %}
+     </div>
+    {% endif %}
+```
+### bootstrap 측에 alert-debug 스타일이 없음
+```
+.alert-debug {
+ background-color: #eee;
+ border-color: #eee;
+ color: #333;
+}
+```
+Tip: 장고 기본설정으로 debug 메세지는 무시되고 있음. debug level을
+쓸려면 아래와 같이 settings.MESSAGE_LEVEL을 변경해줘야함
+ askdjango/settings.py
+
+> from django.contrib.messages import constants as messages_constants
+> MESSAGE_LEVEL = messages_constants.INFO # 디폴트 설정
+> MESSAGE_LEVEL = messages_constants.DEBUG # 이렇게 설정해줘야 debug메세지가 노출됨
+
+
+### bootstrap 측은 error가 아닌 danger
+* error로 지정하지만 message.tags는 danger로 출력토록 설정 추천!!!!!  
+settings.py
+
+> from django.contrib.messages import constants as messages_constants
+> MESSAGE_TAGS = {message_constatns.ERROR: 'danger'}
+
+* alert-error 스타일 만들기 (매 bootstrap 테마마다 일일이 설정해줘야 하므로 비추)
