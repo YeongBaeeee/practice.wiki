@@ -160,3 +160,102 @@ if '://' not in settings.MEDIA_URL: # 외부서버를 지정하지 않았다면
   * 파일크기가 2.5MB (settings.FILE_UPLOAD_MAX_MEMORY_SIZE) 이하일 경우
 * 디스크에 담겨 전달 (by TemporaryFileUploadHandler)
   * 파일크기가 2.5MB 초과할 경우
+
+Image썸네일 만들기
+=================
+### 파이썬 이미지 처리 라이브러리
+* PIL (Python Image Library) : 마지막 업데이트 2009
+* Pillow : PIL fork
+* 기존 PIL 활용코드를 그대로 쓸 수 있습니다.
+* PILKit : PIL 유틸리티 라이브러리
+* Wand #doc : ImageMagick 파이썬 바인딩
+### PILKit
+> pip install pilkit
+
+### 다양한 Processors 지원
+* ProcessorPipeline, Adjust, Reflection, Transpose, Anchor, MakeOpaque
+* TrimBorderColor, Crop, SmartCrop
+* ColorOverlay
+* Resize, ResizeToCover, ResizeToFill, SmartResize, ResizeCanvas, AddBorder, ResizeToFit, Thumbnail
+다 볼 수 없으니 여기선 Thumbnail만 보기로 함... 
+### requests를 이용하여, 이미지 다운받기
+* 설치 : pip install requests
+```
+    import requests
+    img_binary = requests.get("이미지URL").content
+    with open("저장할파일경로", "wb") as f:
+     f.write(img_binary)
+```
+### [PILKit] Thumbnail
+```
+    from PIL import Image
+    from pilkit.processors import Thumbnail
+    processor = Thumbnail(width=300, height=300)
+    img = Image.open("읽어올이미지경로")
+    thumb_img = processor.process(img)
+    thumb_img.save("sample-300x300.png")
+    for quality in [100, 80, 60, 40, 20]:
+     thumb_img.save("sample-300x300-{}.jpg".format(quality), quality=quality)
+```
+ImageField 썸네일
+================
+이미지 썸네일 Helper 장고 앱. 몇 가지
+* django-imagekit 추천!!
+* sorl-thumbnail
+* easy-thumbnails
+#### django-imagekit 설치
+> pip install pillow
+> pip install django-imagekit # PILKit 추가설치
+
+* settings.INSTALLED_APPS 에 "imagekit" 추가
+* 실제 이미지 처리 시에는 PILKit 가 사용됨.
+
+#### 활용 - 원본 ImageField로부터 썸네일 Field 생성
+```
+from django.db import models
+from imagekit.models import ImageSpecField
+from imagekit.processors import Thumbnail
+class Post(models.Model):
+ photo = models.ImageField()
+ photo_thumbnail = ImageSpecField( # settings.MEDIA_ROOT 내 CACHES/ 하위 경로에 생성
+ source='photo', # 원본 ImageField 명
+ processors=[Thumbnail(100, 50)], # 처리할 작업목록
+ format='JPEG', # 최종 저장포맷
+ options={'quality': 60}) # 저장 옵션
+```
+ImageSpecField  
+* url, path, width, height 속성 지원
+* Form에서는 렌더링되지 않음  
+#### 활용 - 원본 이미지를 유지 X, 썸네일 Field만 저장
+```
+from django.db import models
+from imagekit.models import ProcessedImageField
+from imagekit.processors import Thumbnail
+class Post(models.Model):
+ photo_thumbnail = ProcessedImageField(
+ upload_to='blog/post',
+ processors=[Thumbnail(100, 50)], # 처리할 작업목록
+ format='JPEG', # 최종 저장포맷
+ options={'quality': 60}) # 저장 옵션
+```
+#### 템플릿에서 직접 이미지 썸네일 처리하기
+기본 지원 Generator : "imagekit:thumbnail" #
+* width (int) : thumbnail 가로크기 지정
+* height (int) : thumbnail 세로 크기 지정
+* crop (bool, 디폴트 True) : 이미지가 클 경우, Crop 여부
+* upscale (bool, 디폴트 True) : 이미지가 작을 경우, 이미지 확대 여부
+#### thumbnail Template Tag 활용
+* source 상단에 {% load imagekit %} 추가
+```
+    {% thumbnail "300x300" post.photo %} <!-- 이미지 태그 생성 -->
+    {% thumbnail "300x300" post.photo as thumb %} <!-- 썸네일 file object 획득 -->
+    <img src="{{ thumb.url }}" width="{{ thumb.width }}" height="{{ thumb.height }}/>
+    {% thumbnail "300x300" post.photo -- id="myimg" classs="mycls" %} <!-- 추가 속성 정의 -->
+```
+#### generateimage Template Tag 활용
+```
+    {% generateimage "imagekit:thumbnail" source=post.photo width=300 height=300 %}
+    {% generateimage "imagekit:thumbnail" source=post.photo width=300 height=300 as thumb %}
+    <img src="{{ thumb.url }}" width="{{ thumb.width }}" height="{{ thumb.height }}/>
+    {% generateimage "imagekit:thumbnail" source=post.photo width=300 height=300 -- id="myimg" class="mycls" %}
+```
