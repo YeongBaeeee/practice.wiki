@@ -205,8 +205,8 @@ def gold_membership(request):
 Authentication Custom
 =====================
 ### 회원가입/로그인 커스텀
-회원가입 UserCreationForm 커스텀
-case 1) 기존 username/password만 입력. email 추가 입력받기  
+####회원가입 UserCreationForm 커스텀
+####case 1) 기존 username/password만 입력. email 추가 입력받기  
 accounts/forms.py
 ```
 from django import forms
@@ -215,4 +215,28 @@ class SignupForm(UserCreationForm):
  class Meta(UserCreationForm.Meta):
  fields = UserCreationForm.Meta.fields + ['email']
 ```
-accounts.views.signup 뷰 Form Class를 SignupForm으로 변경
+accounts.views.signup 뷰 Form Class를 SignupForm으로 변경  
+
+#### case 2) phone_number 추가 입력받기
+ModelForm은 하나의 모델만 지원합니다. Profile 모델 정의하고, User 모델 인스턴스 생성 시
+에 Profile 모델 인스턴스도 같이 생성해줍시다.
+accounts/models.py
+```
+from django.conf import settings
+from django.core.validators import RegexValidator
+from django.db import models
+class Profile(models.Model):
+ user = models.ForeignKey(settings.AUTH_USER_MODEL)
+ phone_number = models.CharField(max_length=20, validators=[RegexValidator(r'^010[1-9]\d{7}$')])
+```
+accounts/forms.py
+```
+from django import forms
+from django.contrib.auth.forms import UserCreationForm
+class SignupForm(UserCreationForm):
+ phone_number = forms.CharField()
+ def save(self):
+ user = super().save()
+ profile = Profile.objects.create(user=user, phone_number=self.cleaned_data['phone_number'])
+ return user
+```
