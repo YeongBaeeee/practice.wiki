@@ -120,8 +120,9 @@ User Authentication Implementation
 #### 코드 구현
 #### 회원가입/로그인/로그아웃/프로필
 ### 코드 구현에 앞서, accounts 앱을 생성
+
 > python manage.py startapp accounts
-> settings.INSTALLED_APPS 에 "accounts" 추가
+> settings.INSTALLED_APPS 에 "accounts" 추가  
 
 accounts/urls.py
 ```
@@ -129,6 +130,7 @@ from django.conf.urls import url
 urlpatterns = []
 ```
 askdjango/urls.py
+```
 from django.conf.urls import include, url
 urlpatterns += [
  # django.contrib.auth 앱 내에서는 namespace를 쓰지 않는 것으로
@@ -202,6 +204,7 @@ def gold_membership(request):
  return render(request, 'app/gold_membership.html')
 ```
 유저 포인트가 50000이상일때 골드 멤버쉽 뷰를 불러줄것임  
+
 Authentication Custom
 =====================
 ### 회원가입/로그인 커스텀
@@ -239,4 +242,23 @@ class SignupForm(UserCreationForm):
  user = super().save()
  profile = Profile.objects.create(user=user, phone_number=self.cleaned_data['phone_number'])
  return user
+```
+### 로그인 AuthenticationForm 커스텀
+username/password 와 더불어, 숫자 퀴즈를 맞혀야 로그인  
+accounts/forms.py
+```
+from django import forms
+from django.contrib.auth.forms import AuthenticationForm
+class LoginForm(AuthenticationForm):
+ answer = forms.IntegerField(label='3+3=?')
+ def clean_answer(self):
+ if self.cleaned_data.get('answer', None) != 6:
+ raise forms.ValidationError('땡~!!!')
+```
+accounts/urls.py
+```
+url(r'^login/$', auth_views.login, name='login', kwargs={
+ 'authentication_form': LoginForm,
+ 'template_name': 'accounts/login_form.html',
+})
 ```
