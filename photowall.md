@@ -79,3 +79,21 @@ forms.py생성  CommentForm이고 ModelForm으로 만들것임
 폼처리 가장 일반적인 방법은  post인지 get인지 구분하는것임.
 폼생성하고 유효성 검사 그다음에 폼 세이브 commit은 false로 설정
 코멘트에 작성자는 현자 리퀘스트의 유저
+forms.py작성 후 comment_form.html도 마저 작성   
+댓글쓰기 버튼 추가  
+댓글을 바로 볼 수있게 post_detail.html 수정  
+댓글 수정도 할수 있게 만들고 싶다.  
+views.py에서 comment_new클래스를 복사해서 똑같이 쓰는데  
+기존의 comment도 get_object_or_404로 얻어오고 Comment_Forms에 instance로  
+얻어온 comment를 넘겨준다  
+그리고서 이제 수정버튼 만들기!!  
+수정을 모델에서 처리하게 할려고 함. .그럼  모델에 
+def로 리버스 함수를 통해서  comment_edit로 페이지 이동 필요한 아그스를 넘겨주고
+post_detail.html에서 넘겨줌..
+오타오타 확인 또 확인  
+작성자만 댓글 수정이 가능하게 할려면~   
+if comment.author != request.user:  
+그리고 이제 삭제도 만들어줌 수정과 비슷함... 
+장고 메세지 프레임웍 The messages framework django 이거 문서 있으니까 이거보고 하면 될꺼 같음...   
+이런거 처음이라... 워 부딫혀봐야하는데 참.. 힘드네 문서도 써야하는데 이거 언제 써야할까.. 걱정이다..  
+이제 회원가입차례!!  
