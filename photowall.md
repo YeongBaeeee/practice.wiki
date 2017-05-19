@@ -62,4 +62,20 @@ post_detail.html작성. if문을 활용해서 사진이 있으면 사진을 나�
 너무 심심하니까 부트스트립으로 효과를 좀 더 주자  
 getbootstrap.com에가서 panel을 찾아서  
 소스를 가져오고  
-화면에 맞게 수정.  
+화면에 맞게 수정. 버튼에 링크도 걸어서 만들자  
+구글지도 하는거 왜 안되지.. 그냥 실습하면서 만들었던 네이버지도 하는법으로쓰자  
+자 이제 댓글을 만들어보자  
+그럼 댓글을 저장한 코멘트 모델을 만든다   
+models.py에 Comment Class 작성  
+Post 와 comment는 1 : N 의 관계  
+Author와 comment는 1: N 의 관계 이므로 둘다 ForeignKey로 설정  
+메세지 필드와 만든날짜 업데이트 시각업데이트 필드 생성  
+migrate   
+이제 url에 comment_new 설정해주고  
+form에서 정보를 받을 것  
+forms.py생성  CommentForm이고 ModelForm으로 만들것임
+오직 메시지만 받을것임.. 그래서 필드도 메시지만
+코멘트는 로그인 사용자만 사용하게 만들것이므로 @login_required 붙여준다 라이브러리 인클루 해주고  
+폼처리 가장 일반적인 방법은  post인지 get인지 구분하는것임.
+폼생성하고 유효성 검사 그다음에 폼 세이브 commit은 false로 설정
+코멘트에 작성자는 현자 리퀘스트의 유저
