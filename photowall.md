@@ -93,8 +93,34 @@ post_detail.html에서 넘겨줌..
 오타오타 확인 또 확인  
 작성자만 댓글 수정이 가능하게 할려면~   
 if comment.author != request.user:  
-그리고 이제 삭제도 만들어줌 수정과 비슷함... 
-장고 메세지 프레임웍 The messages framework django 이거 문서 있으니까 이거보고 하면 될꺼 같음...   
+그리고 이제 삭제도 만들어줌 수정과 비슷함...   
+장고 메세지 프레임웍 The messages framework django 이거 문서 있으니까 이거보고 하면 될꺼 같음...     
 이런거 처음이라... 워 부딫혀봐야하는데 참.. 힘드네 문서도 써야하는데 이거 언제 써야할까.. 걱정이다..  
-git에서 디렉토리 옮기기 git mv 로 옮긴다
+git에서 디렉토리 옮기기 git mv 로 옮긴다  
 이제 회원가입차례!!  
+statrapp으로  accounts 생성 
+settings에 등록하고 urls.py파일 생성  
+url.py에 def signup 함수 생성 구현 html작성   
+login html작성..그러면 profile 화면으로 넘어감.. 기본 설정으로 세팅되어있음.. 변경가능  
+url에 profile등록 views에 profile구현 html 구현 html상에서 {{user}}사용이 가능한데 그 이유는    
+장고의 context_processor 때문에 쓸 수 있다.   
+전체 layout.html을 상속으로 변경  
+왜냐 전체 상위에 네비게이션 앱을 얻을려고 하는것임    
+http://getbootstrap.com/getting-started/  
+에서 소스 body밑 nav 이부분을 긇어 옴    
+layout에 붙여 넣고 login signup 구현 하이퍼링크 설정  
+logout 도 만든골 로그인 상태일때와 로그아웃 상태일때 네비게이션바가 다르게 출력  
+login시에  
+```
+    url(r'^logout/$', logout, name='logout', kwargs={
+        'next_page' : 'login',
+    }),  
+``
+요래 수정  
+layout.html에서 현재있던 페이지로 오도록 하기 위해서
+```
+<li> <a href="{% url "login" %}?next={{ request.path }}">Login</a></li> 
+```
+
+이메일 중복도 추가!! 폼도 추가... 이제 새로 만들기해보기!!
+
