@@ -3,8 +3,7 @@ git init
 git add.  
 git commit -m "initial commit"  
 git commit할때 한글이 깨져서 나옴 인코딩문제 아래 구문 추가  
-$ git config --global i18n.commitEncoding cp949  
-$ git config --global i18n.logOutputEncoding cp949  
+git config core.quotepath false
 python manage.py startapp blog  
 settings.py에 blog 추가   
 blog폴더에 urls.py 생성  
